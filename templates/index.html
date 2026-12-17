@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure File Vault</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Secure File Vault</h1>
+        <p>Protect your sensitive files with encryption.</p>
+    </header>
+
+    <main>
+
+        <section class="container">
+
+            <h2>Encrypt Your File</h2>
+
+            <p>Upload a file and protect it with a password.</p>
+
+            <form action="/encrypt"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <label>Select File</label>
+                <input type="file" name="file" required>
+
+                <label>Encryption Password</label>
+                <input type="password"
+                       name="password"
+                       required
+                       minlength="12"
+                       autocomplete="new-password">
+
+                <button type="submit">Encrypt File</button>
+
+            </form>
+
+        </section>
+
+
+        <section class="container">
+
+            <h2>Decrypt Your File</h2>
+
+            <p>Restore your original file using the correct password.</p>
+
+            <form action="/decrypt"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <label>Select Encrypted File</label>
+                <input type="file" name="file" required>
+
+                <label>Decryption Password</label>
+                <input type="password"
+                       name="password"
+                       required
+                       autocomplete="current-password">
+
+                <button type="submit">Decrypt File</button>
+
+            </form>
+
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+    </main>
+
+    <footer>
+        <p>Secure File Vault | Cybersecurity Project</p>
+    </footer>
+
+</body>
+</html>

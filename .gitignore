@@ -1,0 +1,19 @@
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.flaskenv
+
+# Generated encrypted files
+*.sfv
+
+# Test files
+test_files/
